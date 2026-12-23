@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import PageTop from "../../components/page-top/PageTop";
 import { Helmet } from "react-helmet-async";
-import appointmentImage from "../../assets/gallery/img1.JPG";
+import appointmentImage from "../../assets/gallery/img1.webp";
 import backgroundImage from "../../assets/gallery/img2.webp";
-import img3 from "../../assets/gallery/img3.jpg";
-import img4 from "../../assets/gallery/img4.jpg";
+import img3 from "../../assets/gallery/img3.webp";
+import img4 from "../../assets/gallery/img4.webp";
 
 import "./OurWork.scss";
 
