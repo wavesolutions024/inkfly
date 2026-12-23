@@ -22,6 +22,23 @@ const AOSInitializer = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+
+  window.dataLayer = window.dataLayer || [];
+
+    window.dataLayer.push({
+      "gtm.start": new Date().getTime(),
+      event: "gtm.js",
+    });
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-5QGL55F6";
+
+    document.head.appendChild(script);
+
+
+
+
     AOS.init({
       duration: 700,
       easing: "ease-out-cubic",
