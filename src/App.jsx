@@ -39,6 +39,7 @@ const AOSInitializer = () => {
 
 
 
+    
     AOS.init({
       duration: 700,
       easing: "ease-out-cubic",
