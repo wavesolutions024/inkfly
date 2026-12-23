@@ -76,7 +76,7 @@ const TattooShopNearMe = () => {
           href="https://www.inkflytattoo.com/tattoo-shop-near-me"
         />
       </Helmet>
-      <section className="near_me_hero">
+      <section className="near_me_hero" data-aos="fade-up">
         <div className="near_me_content near_me_hero_content">
           <p className="near_me_eyebrow">Find Your Perfect Tattoo</p>
           <h1>Looking for a Professional Tattoo Shop Near You?</h1>
@@ -88,7 +88,7 @@ const TattooShopNearMe = () => {
         </div>
       </section>
 
-      <section className="near_me_section">
+      <section className="near_me_section" data-aos="fade-up">
         <div className="near_me_content">
           <p className="near_me_eyebrow">Inkfly Tattoo Studio · Wakad, Pune</p>
           <h2>Your Nearby Destination for Creative Tattoo Art</h2>
@@ -106,7 +106,10 @@ const TattooShopNearMe = () => {
         </div>
       </section>
 
-      <section className="near_me_section near_me_services_section">
+      <section
+        className="near_me_section near_me_services_section"
+        data-aos="fade-up"
+      >
         <div className="near_me_content">
           <p className="near_me_eyebrow">Find a style that feels like you</p>
           <h2>Explore Different Tattoo Styles Near You</h2>
@@ -121,7 +124,7 @@ const TattooShopNearMe = () => {
         </div>
       </section>
 
-      <section className="near_me_section">
+      <section className="near_me_section" data-aos="fade-up">
         <div className="near_me_content">
           <p className="near_me_eyebrow">Thoughtful work, made personal</p>
           <h2>Experience Creative Tattooing with Attention to Detail</h2>
@@ -140,7 +143,10 @@ const TattooShopNearMe = () => {
         </div>
       </section>
 
-      <section className="near_me_section near_me_location_section">
+      <section
+        className="near_me_section near_me_location_section"
+        data-aos="fade-up"
+      >
         <div className="near_me_content">
           <p className="near_me_eyebrow">Visit us in Wakad</p>
           <h2>Find a Tattoo Shop Near You in Wakad, Pune</h2>
@@ -164,7 +170,7 @@ const TattooShopNearMe = () => {
         </div>
       </section>
 
-      <section className="near_me_cta">
+      <section className="near_me_cta" data-aos="fade-up">
         <div className="near_me_content">
           <p className="near_me_eyebrow">Your next tattoo starts with an idea</p>
           <h2>Ready to Get Your Next Tattoo?</h2>
@@ -182,7 +188,10 @@ const TattooShopNearMe = () => {
         </div>
       </section>
 
-      <section className="near_me_section near_me_faq_section">
+      <section
+        className="near_me_section near_me_faq_section"
+        data-aos="fade-up"
+      >
         <div className="near_me_content">
           <p className="near_me_eyebrow">Answers before you visit</p>
           <h2>Frequently Asked Questions</h2>

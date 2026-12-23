@@ -57,7 +57,7 @@ const BlogListing = () => (
       <link rel="canonical" href="https://www.inkflytattoo.com/blogs" />
     </Helmet>
     <PageTop title="THE INKFLY JOURNAL" details="Stories behind the ink" />
-    <main className="parent blog_parent">
+    <main className="parent blog_parent" data-aos="fade-up">
       <div className="cont blog_cont">
         <span className="indicator">IDEAS · GUIDES · INSPIRATION</span>
         <h1>A little more about the art of ink.</h1>
@@ -95,7 +95,7 @@ const BlogDetail = ({ post }) => (
       />
     </Helmet>
     <PageTop title={post.category.toUpperCase()} details={post.title} />
-    <main className="parent blog_article_parent">
+    <main className="parent blog_article_parent" data-aos="fade-up">
       <article className="blog_article">
         <Link className="blog_back_link" to="/blogs">
           <span aria-hidden="true">←</span> All stories
@@ -120,7 +120,7 @@ const BlogDetail = ({ post }) => (
 
         <div className="blog_article_body">
           {post.sections.map((section) => (
-            <section key={section.heading}>
+            <section key={section.heading} data-aos="fade-up">
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -168,7 +168,7 @@ const Blog = () => {
         <meta name="robots" content="noindex, follow" />
       </Helmet>
       <PageTop title="STORY NOT FOUND" details="This page isn't here" />
-      <main className="parent blog_not_found">
+      <main className="parent blog_not_found" data-aos="fade-up">
         <h1>We couldn't find that story.</h1>
         <Link to="/blogs">Browse all stories</Link>
       </main>

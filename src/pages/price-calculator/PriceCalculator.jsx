@@ -57,7 +57,7 @@ const PriceCalculator = () => {
       </Helmet>
       <PageTop title="PRICE CALCULATOR" details="Plan your next piece" />
 
-      <main className="parent calculator_parent">
+      <main className="parent calculator_parent" data-aos="fade-up">
         <div className="cont calculator_cont">
           <span className="indicator">YOUR IDEA, YOUR ESTIMATE</span>
           <h1>Let’s find a starting point.</h1>

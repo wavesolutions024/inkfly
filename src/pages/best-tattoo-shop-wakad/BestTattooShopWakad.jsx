@@ -73,7 +73,7 @@ const BestTattooShopWakad = () => {
           href="https://www.inkflytattoo.com/best-tattoo-shop-wakad"
         />
       </Helmet>
-      <section className="wakad_hero">
+      <section className="wakad_hero" data-aos="fade-up">
         <div className="wakad_content wakad_hero_content">
           <p className="wakad_eyebrow">Inkfly Tattoo Studio · Wakad, Pune</p>
           <h1>Best Tattoo Shop in Wakad for Custom Tattoo Designs</h1>
@@ -88,7 +88,7 @@ const BestTattooShopWakad = () => {
         </div>
       </section>
 
-      <section className="wakad_section wakad_intro">
+      <section className="wakad_section wakad_intro" data-aos="fade-up">
         <div className="wakad_content">
           <p className="wakad_eyebrow">Your story, thoughtfully inked</p>
           <h2>Your Trusted Tattoo Studio in Wakad</h2>
@@ -103,7 +103,7 @@ const BestTattooShopWakad = () => {
         </div>
       </section>
 
-      <section className="wakad_section wakad_services">
+      <section className="wakad_section wakad_services" data-aos="fade-up">
         <div className="wakad_content">
           <p className="wakad_eyebrow">Make it yours</p>
           <h2>Tattoo Services We Offer</h2>
@@ -118,7 +118,7 @@ const BestTattooShopWakad = () => {
         </div>
       </section>
 
-      <section className="wakad_section">
+      <section className="wakad_section" data-aos="fade-up">
         <div className="wakad_content">
           <p className="wakad_eyebrow">A studio experience built around you</p>
           <h2>Why Choose Inkfly Tattoo Studio?</h2>
@@ -132,7 +132,7 @@ const BestTattooShopWakad = () => {
         </div>
       </section>
 
-      <section className="wakad_cta_section">
+      <section className="wakad_cta_section" data-aos="fade-up">
         <div className="wakad_content wakad_cta_content">
           <p className="wakad_eyebrow">Your idea. Your art.</p>
           <h2>Get Your Dream Tattoo in Wakad</h2>
@@ -148,7 +148,7 @@ const BestTattooShopWakad = () => {
         </div>
       </section>
 
-      <section className="wakad_section wakad_faq_section">
+      <section className="wakad_section wakad_faq_section" data-aos="fade-up">
         <div className="wakad_content">
           <p className="wakad_eyebrow">Good to know</p>
           <h2>Frequently Asked Questions</h2>

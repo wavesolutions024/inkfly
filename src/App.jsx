@@ -1,7 +1,9 @@
-import React from "react";
+import { useEffect } from "react";
 
 import "./App.scss";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Home from "./pages/home/Home";
 import Footer from "./components/footer/Footer";
@@ -16,10 +18,32 @@ import BestTattooStudioWakad from "./pages/best-tattoo-studio-wakad/BestTattooSt
 import TattooShopNearHinjewadi from "./pages/tattoo-shop-near-hinjewadi/TattooShopNearHinjewadi";
 import TattooShopNearMe from "./pages/tattoo-shop-near-me/TattooShopNearMe";
 
+const AOSInitializer = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    AOS.init({
+      duration: 700,
+      easing: "ease-out-cubic",
+      once: true,
+      offset: 80,
+      disable: () =>
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    });
+  }, []);
+
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [pathname]);
+
+  return null;
+};
+
 function App() {
   return (
     <>
       <BrowserRouter>
+        <AOSInitializer />
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />

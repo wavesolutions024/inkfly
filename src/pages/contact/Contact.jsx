@@ -71,7 +71,7 @@ const Contact = () => {
         details="Connect With Our Tattoo Studio in Pune"
       />
 
-      <div className="contact_page_parent parent">
+      <div className="contact_page_parent parent" data-aos="fade-up">
         <div className="contact_content cont">
           <div className="contact_details">
             <span className="indicator">Contact</span>
@@ -159,7 +159,7 @@ const Contact = () => {
           </form>
         </div>
 
-        <div className="contact_map">
+        <div className="contact_map" data-aos="fade-up">
           <iframe
             title="Map showing InkFly Tattoo Studio in Wakad, Pune"
             src="https://maps.google.com/maps?q=InkFly%20Tattoo%20Wakad%20Pune&t=&z=14&ie=UTF8&iwloc=&output=embed"

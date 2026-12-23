@@ -3,20 +3,34 @@ import PageTop from "../../components/page-top/PageTop";
 import { Helmet } from "react-helmet-async";
 import appointmentImage from "../../assets/gallery/img1.JPG";
 import backgroundImage from "../../assets/gallery/img2.webp";
+import img3 from "../../assets/gallery/img3.jpg";
+import img4 from "../../assets/gallery/img4.jpg";
 
 import "./OurWork.scss";
 
 const galleryItems = {
   tattoo: [
     {
-      title: "Tattoo session",
+      // title: "Tattoo session",
       image: appointmentImage,
       alt: "Tattoo artist working with a client in the studio",
       shape: "landscape",
     },
     {
-      title: "Eagle design",
+      // title: "Eagle design",
       image: backgroundImage,
+      alt: "Detailed black and white eagle tattoo design",
+      shape: "portrait",
+    },
+    {
+      // title: "Eagle design",
+      image: img3,
+      alt: "Detailed black and white eagle tattoo design",
+      shape: "portrait",
+    },
+    {
+      // title: "Eagle design",
+      image: img4,
       alt: "Detailed black and white eagle tattoo design",
       shape: "portrait",
     },
@@ -69,7 +83,7 @@ const OurWork = () => {
       </Helmet>
       <PageTop title="OUR WORK" details="A closer look at our artistry" />
 
-      <main className="parent our_work_parent">
+      <main className="parent our_work_parent" data-aos="fade-up">
         <div className="cont our_work_cont">
           <span className="indicator">OUR PORTFOLIO</span>
           <h1>Explore Our Creative Tattoo Work in Pune</h1>

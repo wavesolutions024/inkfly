@@ -30,7 +30,7 @@ const BestTattooStudioWakad = () => {
           href="https://www.inkflytattoo.com/best-tattoo-studio-wakad"
         />
       </Helmet>
-      <section className="wakad_studio_hero">
+      <section className="wakad_studio_hero" data-aos="fade-up">
         <div className="wakad_studio_content wakad_studio_hero_content">
           <p className="wakad_studio_eyebrow">
             Inkfly Tattoo Studio · Wakad, Pune
@@ -47,7 +47,7 @@ const BestTattooStudioWakad = () => {
         </div>
       </section>
 
-      <section className="wakad_studio_section">
+      <section className="wakad_studio_section" data-aos="fade-up">
         <div className="wakad_studio_content">
           <p className="wakad_studio_eyebrow">Inspired by you</p>
           <h2>Where Your Ideas Become Meaningful Tattoo Art</h2>
@@ -61,7 +61,10 @@ const BestTattooStudioWakad = () => {
         </div>
       </section>
 
-      <section className="wakad_studio_section wakad_studio_styles">
+      <section
+        className="wakad_studio_section wakad_studio_styles"
+        data-aos="fade-up"
+      >
         <div className="wakad_studio_content">
           <p className="wakad_studio_eyebrow">Find your style</p>
           <h2>Explore Different Tattoo Styles</h2>
@@ -73,7 +76,7 @@ const BestTattooStudioWakad = () => {
         </div>
       </section>
 
-      <section className="wakad_studio_cta">
+      <section className="wakad_studio_cta" data-aos="fade-up">
         <div className="wakad_studio_content">
           <p className="wakad_studio_eyebrow">Let's create something personal</p>
           <h2>Visit Inkfly Tattoo Studio in Wakad</h2>

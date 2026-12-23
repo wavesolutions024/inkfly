@@ -1,9 +1,11 @@
 import { FaWhatsapp } from "react-icons/fa";
 import { IoCallOutline } from "react-icons/io5";
+import Chatbot from "../chatbot/Chatbot";
 import "./FloatingContact.scss";
 
 const FloatingContact = () => (
   <nav className="floating_contact" aria-label="Quick contact">
+   
     <a
       className="floating_contact_button floating_whatsapp"
       href="https://wa.me/919607009494"
@@ -22,6 +24,7 @@ const FloatingContact = () => (
       <IoCallOutline aria-hidden="true" />
     
     </a>
+     <Chatbot />
   </nav>
 );
 

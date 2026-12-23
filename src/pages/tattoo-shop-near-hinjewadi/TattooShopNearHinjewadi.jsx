@@ -39,7 +39,7 @@ const TattooShopNearHinjewadi = () => {
           href="https://www.inkflytattoo.com/tattoo-shop-near-hinjewadi"
         />
       </Helmet>
-      <section className="hinjewadi_hero">
+      <section className="hinjewadi_hero" data-aos="fade-up">
         <div className="hinjewadi_content hinjewadi_hero_content">
           <p className="hinjewadi_eyebrow">
             Inkfly Tattoo Studio · Wakad, Pune
@@ -57,7 +57,7 @@ const TattooShopNearHinjewadi = () => {
         </div>
       </section>
 
-      <section className="hinjewadi_section">
+      <section className="hinjewadi_section" data-aos="fade-up">
         <div className="hinjewadi_content">
           <p className="hinjewadi_eyebrow">Create something personal</p>
           <h2>Creative Tattoo Services Near Hinjewadi</h2>
@@ -73,7 +73,10 @@ const TattooShopNearHinjewadi = () => {
         </div>
       </section>
 
-      <section className="hinjewadi_section hinjewadi_location_section">
+      <section
+        className="hinjewadi_section hinjewadi_location_section"
+        data-aos="fade-up"
+      >
         <div className="hinjewadi_content">
           <p className="hinjewadi_eyebrow">Wakad, Pune</p>
           <h2>A Convenient Tattoo Studio Near Your Location</h2>
@@ -93,7 +96,7 @@ const TattooShopNearHinjewadi = () => {
         </div>
       </section>
 
-      <section className="hinjewadi_cta">
+      <section className="hinjewadi_cta" data-aos="fade-up">
         <div className="hinjewadi_content">
           <p className="hinjewadi_eyebrow">Start with an idea</p>
           <h2>Plan Your Tattoo Visit Today</h2>

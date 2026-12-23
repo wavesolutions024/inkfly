@@ -32,6 +32,10 @@ const Header = () => {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+  }, [location.pathname]);
+
+  useEffect(() => {
     const sectionId = location.hash.slice(1);
     if (!sectionId) return;
 

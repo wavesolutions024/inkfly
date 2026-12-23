@@ -91,7 +91,10 @@ const About = () => {
       </Helmet>
       <PageTop title="OUR STORY" details={"The Art Behind Every Ink "} />
 
-      <div className="parent intro_parent home_intro_parent">
+      <div
+        className="parent intro_parent home_intro_parent"
+        data-aos="fade-up"
+      >
         <div className="cont intro_cont">
           <div className="intro_left bg-img-cover"></div>
 
@@ -130,7 +133,11 @@ const About = () => {
 
       {/* counters */}
 
-      <div className="parent count_parent bg-img-cover" ref={sectionRef}>
+      <div
+        className="parent count_parent bg-img-cover"
+        ref={sectionRef}
+        data-aos="fade-up"
+      >
         <div className="cont count_cont">
           {counts.map((count, index) => (
             <div className="count_wrap" key={index}>
@@ -143,7 +150,7 @@ const About = () => {
 
       {/* who we are */}
 
-      <div className="parent who_we_r_parent">
+      <div className="parent who_we_r_parent" data-aos="fade-up">
         <div className="cont who_we_r_cont">
           <div className="w_w_r_left">
             <div className="w_w_r_left_overlay bg-img-cover"></div>
@@ -171,7 +178,10 @@ const About = () => {
 
       {/* quotes */}
 
-      <div className="who_w_r_quote_parent parent bg-img-cover">
+      <div
+        className="who_w_r_quote_parent parent bg-img-cover"
+        data-aos="fade-up"
+      >
         <div className="who_w_r_quote_cont cont">
           <span className="indicator" style={{ color: "#d7d7d7" }}>
             OUR STUDIO
@@ -187,7 +197,7 @@ const About = () => {
       </div>
 
       {/* our journey */}
-      <section className="parent journey_parent">
+      <section className="parent journey_parent" data-aos="fade-up">
         <div className="cont journey_cont">
           <div className="journey_intro">
             <div className="journey_intro_overlay bg-img-cover"></div>

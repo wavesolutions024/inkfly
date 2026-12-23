@@ -219,7 +219,7 @@ const Home = () => {
         <link rel="canonical" href="https://www.inkflytattoo.com/" />
       </Helmet>
 
-      <div className="parent hero_parent bg-img-cover">
+      <div className="parent hero_parent bg-img-cover" data-aos="fade-up">
         <div className="cont hero_cont">
           <div className="left_hero">
             <span className="indicator">
@@ -270,7 +270,10 @@ const Home = () => {
 
       {/* introduction */}
 
-      <div className="parent intro_parent home_intro_parent">
+      <div
+        className="parent intro_parent home_intro_parent"
+        data-aos="fade-up"
+      >
         <div className="cont intro_cont">
           <div className="intro_left bg-img-cover"></div>
 
@@ -309,7 +312,7 @@ const Home = () => {
         </div>
       </div>
 
-      <div className="quotes_parent parent">
+      <div className="quotes_parent parent" data-aos="fade-up">
         <div className="cont quotes_cont">
           <h3>
             Because your tattoo isn't just something you wear. It's something
@@ -320,7 +323,11 @@ const Home = () => {
 
       {/* services */}
 
-      <div className="parent services_parent" id="services">
+      <div
+        className="parent services_parent"
+        id="services"
+        data-aos="fade-up"
+      >
         <div className="cont services_cont">
           <span className="indicator">Our Tattoo Services</span>
           <h2>Explore Our Professional Tattoo Services in Pune</h2>
@@ -337,7 +344,7 @@ const Home = () => {
 
       {/* why choose */}
 
-      <div className="parent why_choose_parent">
+      <div className="parent why_choose_parent" data-aos="fade-up">
         <div className="cont why_choose_cont">
           <span className="indicator">WHY CHOOSE INKFLY TATTOO</span>
           <h2>Why Choose Us?</h2>
@@ -379,7 +386,7 @@ const Home = () => {
 
       {/* artists */}
 
-      <div className="parent artists_parent">
+      <div className="parent artists_parent" data-aos="fade-up">
         <div className="cont artists_cont">
           <span className="indicator" style={{ color: "white" }}>
             Meet the team
@@ -427,7 +434,7 @@ const Home = () => {
       </div>
 
       {/* quotes */}
-      <div className="parent parent_middle_quote">
+      <div className="parent parent_middle_quote" data-aos="fade-up">
         <div className="quotes_overlay bg-img-cover"></div>
         <div className="cont cont_middle_quote">
           <div className="indicator">A STORY BEHIND EVERY TATTOO</div>
@@ -453,7 +460,11 @@ const Home = () => {
 
       {/* Appointment */}
 
-      <div className="parent appointment_parent" id="appointment">
+      <div
+        className="parent appointment_parent"
+        id="appointment"
+        data-aos="fade-up"
+      >
         <div className="appointment_image">
           <img
             src={appointment_img}
@@ -508,17 +519,6 @@ const Home = () => {
                 required
               />
 
-              <label className="visually_hidden" htmlFor="appointment-time">
-                Preferred time
-              </label>
-              <input
-                id="appointment-time"
-                name="time"
-                type="time"
-                aria-label="Preferred time"
-                required
-              />
-
               <label className="visually_hidden" htmlFor="appointment-service">
                 Choose a service
               </label>
@@ -537,18 +537,27 @@ const Home = () => {
                 <option value="tribal-tattoo">Tribal tattoo</option>
               </select>
 
-              <label className="visually_hidden" htmlFor="appointment-artist">
-                Choose an artist
+              <label className="visually_hidden" htmlFor="appointment-date">
+                Preferred date
               </label>
-              <select id="appointment-artist" name="artist" defaultValue="">
-                <option value="" disabled>
-                  Choose an artist
-                </option>
-                <option value="no-preference">No preference</option>
-                <option value="request-artist">
-                  I have a specific artist in mind
-                </option>
-              </select>
+              <input
+                id="appointment-date"
+                name="date"
+                type="date"
+                aria-label="Preferred date"
+                required
+              />
+
+              <label className="visually_hidden" htmlFor="appointment-time">
+                Preferred time
+              </label>
+              <input
+                id="appointment-time"
+                name="time"
+                type="time"
+                aria-label="Preferred time"
+                required
+              />
 
               <button className="btn">
                 <p style={{ color: "black" }} className="first_btn">
@@ -562,7 +571,7 @@ const Home = () => {
       </div>
 
       {/* blogs */}
-      <div className="parent blogs_parent" id="blogs">
+      <div className="parent blogs_parent" id="blogs" data-aos="fade-up">
         <div className="cont blogs_cont">
           <div className="blogs_heading">
             <h2>Blogs</h2>
@@ -608,7 +617,11 @@ const Home = () => {
 
       {/* testimonials */}
 
-      <div className="testimonials_parent" aria-label="Client testimonials">
+      <div
+        className="testimonials_parent"
+        aria-label="Client testimonials"
+        data-aos="fade-up"
+      >
         <div className="testimonials_background" aria-hidden="true" />
 
         <div className="testimonials_content">
@@ -657,7 +670,7 @@ const Home = () => {
 
       {/* b footer */}
 
-      <div className="parent before_footer">
+      <div className="parent before_footer" data-aos="fade-up">
         <div className="cont before_footer_cont">
           <h1 className="indicator">Ready to Turn Your Ideas Into Ink?</h1>
           <h2 style={{ color: "black" }}>

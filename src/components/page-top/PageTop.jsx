@@ -6,8 +6,8 @@ const PageTop = ({ title, details }) => {
     <>
       <div className="parent parent_pagetop">
         <div className="cont cont_pagetop">
-          <p>{title}</p>
-          <h3>{details}</h3>
+          <p data-aos="fade-up" data-aos-delay="100">{title}</p>
+          <h3 data-aos="fade-up" data-aos-delay="250">{details}</h3>
         </div>
       </div>
     </>
