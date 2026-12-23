@@ -775,7 +775,21 @@
       }
     }
 
-    input[type="time"] {
+    button,
+    .appointment_form_message {
+      grid-column: 1 / -1;
+    }
+
+    .appointment_form_message {
+      margin: 0;
+      color: #f5f1ec;
+    }
+
+    .appointment_form_message.error {
+      color: #ffb4a9;
+    }
+
+    input[type="date"] {
       color-scheme: dark;
     }
   }

@@ -34,6 +34,7 @@ import akshay_patil from "../../assets/artists/akshay_p.png";
 import akshay_chaudhary from "../../assets/artists/akshay_c.png";
 import blogPosts from "../blog/blogData";
 import { Helmet } from "react-helmet-async";
+import axios from "axios";
 
 const heroHeading = "Best Tattoo Studio in Wakad & Baner";
 
@@ -79,6 +80,14 @@ const serviceCards = [
     alt: "Fine line tattoo detail with delicate artistry",
   },
 ];
+
+const appointmentTimes = Array.from({ length: 48 }, (_, index) => {
+  const hour24 = Math.floor(index / 2);
+  const minutes = index % 2 === 0 ? "00" : "30";
+  const hour12 = hour24 % 12 || 12;
+
+  return `${String(hour12).padStart(2, "0")}:${minutes} ${hour24 < 12 ? "AM" : "PM"}`;
+});
 
 const reasonsToChooseUs = [
   {
@@ -184,6 +193,59 @@ const Home = () => {
         : (current - 1 + testimonials.length) % testimonials.length,
     );
   };
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    mobileNo: "",
+    service: "",
+    date: "",
+    time: "",
+  });
+  const [formMessage, setFormMessage] = useState("");
+  const [formMessageType, setFormMessageType] = useState("");
+
+  const handleFormChange = (event) => {
+    const { name, value } = event.target;
+    setForm((currentForm) => ({ ...currentForm, [name]: value }));
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+    setFormMessage("");
+    setFormMessageType("");
+
+    try {
+      await axios.post(
+        `https://backend.1991tattoos.com/api/enquiry/addOutEnquiry?franchiesCode=2`,
+        form,
+      );
+
+      setForm({
+        name: "",
+        email: "",
+        mobileNo: "",
+        service: "",
+        date: "",
+        time: "",
+      });
+      setFormMessage("Thanks! Your appointment request has been submitted.");
+      setFormMessageType("success");
+    } catch (error) {
+      const message = error.response?.data?.message;
+      setFormMessage(
+        typeof message === "string"
+          ? message
+          : "We couldn't submit your request. Please try again.",
+      );
+      setFormMessageType("error");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
 
   return (
     <>
@@ -482,7 +544,7 @@ const Home = () => {
               to talk through your design and find a time that works for you.
             </p>
 
-            <form className="appointment_form">
+            <form className="appointment_form" onSubmit={handleSubmit}>
               <label className="visually_hidden" htmlFor="appointment-name">
                 Your name
               </label>
@@ -492,6 +554,8 @@ const Home = () => {
                 type="text"
                 placeholder="Name"
                 autoComplete="name"
+                value={form.name}
+                onChange={handleFormChange}
                 required
               />
 
@@ -504,6 +568,8 @@ const Home = () => {
                 type="email"
                 placeholder="Your email"
                 autoComplete="email"
+                value={form.email}
+                onChange={handleFormChange}
                 required
               />
 
@@ -512,10 +578,12 @@ const Home = () => {
               </label>
               <input
                 id="appointment-phone"
-                name="phone"
+                name="mobileNo"
                 type="tel"
                 placeholder="Your phone number"
                 autoComplete="tel"
+                value={form.mobileNo}
+                onChange={handleFormChange}
                 required
               />
 
@@ -525,16 +593,18 @@ const Home = () => {
               <select
                 id="appointment-service"
                 name="service"
-                defaultValue=""
+                value={form.service}
+                onChange={handleFormChange}
                 required
               >
                 <option value="" disabled>
                   Choose a service
                 </option>
-                <option value="modifications">Modifications</option>
-                <option value="tattoo-design">Tattoo design</option>
-                <option value="consultation">Consultation</option>
-                <option value="tribal-tattoo">Tribal tattoo</option>
+                {serviceCards.map(({ name }) => (
+                  <option value={name} key={name}>
+                    {name}
+                  </option>
+                ))}
               </select>
 
               <label className="visually_hidden" htmlFor="appointment-date">
@@ -545,26 +615,47 @@ const Home = () => {
                 name="date"
                 type="date"
                 aria-label="Preferred date"
+                value={form.date}
+                onChange={handleFormChange}
                 required
               />
 
               <label className="visually_hidden" htmlFor="appointment-time">
                 Preferred time
               </label>
-              <input
+              <select
                 id="appointment-time"
                 name="time"
-                type="time"
-                aria-label="Preferred time"
+                value={form.time}
+                onChange={handleFormChange}
                 required
-              />
+              >
+                <option value="" disabled>
+                  Choose preferred time
+                </option>
+                {appointmentTimes.map((time) => (
+                  <option value={time} key={time}>
+                    {time}
+                  </option>
+                ))}
+              </select>
 
-              <button className="btn">
+              <button className="btn" type="submit" disabled={isSubmitting}>
                 <p style={{ color: "black" }} className="first_btn">
-                  Make Appointment
+                  {isSubmitting ? "Submitting..." : "Make Appointment"}
                 </p>
-                <p className="second_btn">Make Appointment</p>
+                <p className="second_btn">
+                  {isSubmitting ? "Submitting..." : "Make Appointment"}
+                </p>
               </button>
+              {formMessage && (
+                <p
+                  className={`appointment_form_message ${formMessageType}`}
+                  role={formMessageType === "error" ? "alert" : "status"}
+                >
+                  {formMessage}
+                </p>
+              )}
             </form>
           </div>
         </div>

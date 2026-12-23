@@ -1,3 +1,5 @@
+import { useState } from "react";
+import axios from "axios";
 import { CiLocationOn, CiMail } from "react-icons/ci";
 import { IoCallOutline } from "react-icons/io5";
 import "./Contact.scss";
@@ -27,19 +29,56 @@ const contactDetails = [
 ];
 
 const Contact = () => {
-  const handleSubmit = (event) => {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    mobileNo: "",
+    gender: "",
+    service: "",
+    tattooStyle: "",
+    tattooDescription: "",
+    enquiryType: "website",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formMessage, setFormMessage] = useState("");
+  const [formMessageType, setFormMessageType] = useState("");
+
+  const handleFormChange = (event) => {
+    const { name, value } = event.target;
+    setForm((currentForm) => ({ ...currentForm, [name]: value }));
+  };
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setIsSubmitting(true);
+    setFormMessage("");
+    setFormMessageType("");
 
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const subject = formData.get("subject");
-    const message = formData.get("message");
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    try {
+      await axios.post(
+        "https://backend.1991tattoos.com/api/enquiry/addOutEnquiry?franchiesCode=2",
+         form,
+      );
 
-    window.location.href = `mailto:inkflytattoo@gmail.com?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
+      setForm({
+        name: "",
+        mobileNo: "",
+        service: "",
+        tattooDescription: "",
+      });
+      setFormMessage("Thanks! Your enquiry has been submitted.");
+      setFormMessageType("success");
+    } catch (error) {
+      const message = error.response?.data?.message;
+      setFormMessage(
+        typeof message === "string"
+          ? message
+          : "We couldn't submit your enquiry. Please try again.",
+      );
+      setFormMessageType("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -109,34 +148,51 @@ const Contact = () => {
               type="text"
               placeholder="Your Name"
               autoComplete="name"
+              value={form.name}
+              onChange={handleFormChange}
               required
             />
 
-            <label className="contact_visually_hidden" htmlFor="contact-email">
-              Email address
+            <label className="contact_visually_hidden" htmlFor="contact-phone">
+              Phone number
             </label>
             <input
-              id="contact-email"
-              name="email"
-              type="email"
-              placeholder="Email Address"
-              autoComplete="email"
+              id="contact-phone"
+              name="mobileNo"
+              type="tel"
+              placeholder="Phone number"
+              autoComplete="tel"
+              inputMode="tel"
+              value={form.mobileNo}
+              onChange={handleFormChange}
               required
             />
 
             <label
               className="contact_visually_hidden"
-              htmlFor="contact-subject"
+              htmlFor="contact-service"
             >
-              Subject
+              Choose a service
             </label>
-            <input
-              id="contact-subject"
-              name="subject"
-              type="text"
-              placeholder="Subject"
+            <select
+              id="contact-service"
+              name="service"
               required
-            />
+              value={form.service}
+              onChange={handleFormChange}
+            >
+              <option value="" disabled>
+                Choose a service
+              </option>
+              <option value="Modifications">Modifications</option>
+              <option value="Tattoo Design">Tattoo Design</option>
+              <option value="Consultation">Consultation</option>
+              <option value="Tribal Tattoo">Tribal Tattoo</option>
+              <option value="Cover-Up Tattoos">Cover-Up Tattoos</option>
+              <option value="Geometric Tattoos">Geometric Tattoos</option>
+              <option value="Mandala Tattoos">Mandala Tattoos</option>
+              <option value="Fine Line Tattoos">Fine Line Tattoos</option>
+            </select>
 
             <label
               className="contact_visually_hidden"
@@ -146,16 +202,30 @@ const Contact = () => {
             </label>
             <textarea
               id="contact-message"
-              name="message"
+              name="tattooDescription"
               placeholder="Message"
               rows="5"
+              value={form.tattooDescription}
+              onChange={handleFormChange}
               required
             />
 
-            <button className="btn" type="submit">
-              <p className="first_btn"> Send message </p>
-              <p className="second_btn"> Send message </p>
+            <button className="btn" type="submit" disabled={isSubmitting}>
+              <p className="first_btn">
+                {isSubmitting ? "Submitting..." : "Send message"}
+              </p>
+              <p className="second_btn">
+                {isSubmitting ? "Submitting..." : "Send message"}
+              </p>
             </button>
+            {formMessage && (
+              <p
+                className={`contact_form_feedback ${formMessageType}`}
+                role={formMessageType === "error" ? "alert" : "status"}
+              >
+                {formMessage}
+              </p>
+            )}
           </form>
         </div>
 
