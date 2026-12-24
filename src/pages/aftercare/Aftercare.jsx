@@ -173,10 +173,10 @@ const Aftercare = () => (
           the aftercare instructions provided for your tattoo.
         </p>
         <div className="btn">
-          <a href="/contact">
+          <Link to="/contact">
             <p className="first_btn">Contact the Studio</p>
             <p className="second_btn">Contact the Studio</p>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

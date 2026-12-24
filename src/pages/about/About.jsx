@@ -123,10 +123,12 @@ const About = () => {
               detail.
             </p>
 
-            <button className="btn">
-              <p className="first_btn">Discover Our Story</p>
-              <p className="second_btn">Discover Our Story</p>
-            </button>
+            <a href="/contact">
+              <div className="btn">
+                <div className="first_btn">Book Your Appointment</div>
+                <div className="second_btn">Book Your Appointment</div>
+              </div>
+            </a>
           </div>
         </div>
       </div>
