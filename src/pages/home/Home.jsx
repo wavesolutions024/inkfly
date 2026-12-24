@@ -195,14 +195,19 @@ const Home = () => {
   };
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [form, setForm] = useState({
+    date: "",
     name: "",
     email: "",
-    mobileNo: "",
+    contactNumber: "",
     service: "",
-    date: "",
     time: "",
+    advanceAmount: 0,
+    visitPlatform: "Website",
+    franchiesCode: 2,
   });
+
   const [formMessage, setFormMessage] = useState("");
   const [formMessageType, setFormMessageType] = useState("");
 
@@ -219,16 +224,16 @@ const Home = () => {
 
     try {
       await axios.post(
-        `https://backend.1991tattoos.com/api/enquiry/addOutEnquiry?franchiesCode=2`,
+        `${import.meta.env.VITE_BACKEND_URL}api/appointments/addWebsiteAppointment?`,
         form,
       );
 
       setForm({
+        date: "",
         name: "",
         email: "",
-        mobileNo: "",
+        contactNumber: "",
         service: "",
-        date: "",
         time: "",
       });
       setFormMessage("Thanks! Your appointment request has been submitted.");
@@ -572,11 +577,11 @@ const Home = () => {
               </label>
               <input
                 id="appointment-phone"
-                name="mobileNo"
+                name="contactNumber"
                 type="tel"
                 placeholder="Your phone number"
                 autoComplete="tel"
-                value={form.mobileNo}
+                value={form.contactNumber}
                 onChange={handleFormChange}
                 required
               />
@@ -617,22 +622,13 @@ const Home = () => {
               <label className="visually_hidden" htmlFor="appointment-time">
                 Preferred time
               </label>
-              <select
-                id="appointment-time"
-                name="time"
+              <input
                 value={form.time}
+                name="time"
                 onChange={handleFormChange}
                 required
-              >
-                <option value="" disabled>
-                  Choose preferred time
-                </option>
-                {appointmentTimes.map((time) => (
-                  <option value={time} key={time}>
-                    {time}
-                  </option>
-                ))}
-              </select>
+                type="time"
+              />
 
               <button className="btn" type="submit" disabled={isSubmitting}>
                 <p style={{ color: "black" }} className="first_btn">
