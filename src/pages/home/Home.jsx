@@ -246,7 +246,6 @@ const Home = () => {
     }
   };
 
-
   return (
     <>
       {/*hero section  */}
@@ -323,8 +322,10 @@ const Home = () => {
             </p>
 
             <div className="btn">
-              <p className="first_btn">Book Now</p>
-              <p className="second_btn">Book Now</p>
+              <a href="/contact">
+                <p className="first_btn">Book Now</p>
+                <p className="second_btn">Book Now</p>
+              </a>
             </div>
           </div>
         </div>
@@ -332,10 +333,7 @@ const Home = () => {
 
       {/* introduction */}
 
-      <div
-        className="parent intro_parent home_intro_parent"
-        data-aos="fade-up"
-      >
+      <div className="parent intro_parent home_intro_parent" data-aos="fade-up">
         <div className="cont intro_cont">
           <div className="intro_left bg-img-cover"></div>
 
@@ -385,11 +383,7 @@ const Home = () => {
 
       {/* services */}
 
-      <div
-        className="parent services_parent"
-        id="services"
-        data-aos="fade-up"
-      >
+      <div className="parent services_parent" id="services" data-aos="fade-up">
         <div className="cont services_cont">
           <span className="indicator">Our Tattoo Services</span>
           <h2>Explore Our Professional Tattoo Services in Pune</h2>

@@ -8,7 +8,8 @@ const navigation = [
   { label: "About Us", to: "/about" },
   { label: "Our Work", to: "/our-work" },
   { label: "Price Calculator", to: "/price-calculator" },
-
+  { label: "Body Piercing", to: "/body-piercing" },
+  { label: "Aftercare", to: "/aftercare" },
   { label: "Blog", to: "/blogs" },
   { label: "Contact", to: "/contact" },
 ];

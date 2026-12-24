@@ -17,6 +17,8 @@ import BestTattooShopWakad from "./pages/best-tattoo-shop-wakad/BestTattooShopWa
 import BestTattooStudioWakad from "./pages/best-tattoo-studio-wakad/BestTattooStudioWakad";
 import TattooShopNearHinjewadi from "./pages/tattoo-shop-near-hinjewadi/TattooShopNearHinjewadi";
 import TattooShopNearMe from "./pages/tattoo-shop-near-me/TattooShopNearMe";
+import Aftercare from "./pages/aftercare/Aftercare";
+import BodyPiercing from "./pages/body-piercing/BodyPiercing";
 
 const AOSInitializer = () => {
   const { pathname } = useLocation();
@@ -82,6 +84,8 @@ function App() {
             element={<TattooShopNearHinjewadi />}
           />
           <Route path="/tattoo-shop-near-me" element={<TattooShopNearMe />} />
+          <Route path="/aftercare" element={<Aftercare />} />
+          <Route path="/body-piercing" element={<BodyPiercing />} />
           <Route path="/blogs" element={<Blog />} />
           <Route path="/blogs/:slug" element={<Blog />} />
         </Routes>

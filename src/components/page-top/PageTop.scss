@@ -16,10 +16,13 @@
       color: white;
       font-weight: 400;
     }
-    h3 {
+    h1 {
+      max-width: 900px;
       color: white;
-      font-size: 32px;
+      font-size: clamp(28px, 5vw, 42px);
       font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
     }
   }
 
@@ -40,7 +43,7 @@
         letter-spacing: 0.08em;
       }
 
-      h3 {
+      h1 {
         max-width: 100%;
         font-size: clamp(24px, 7vw, 32px);
         line-height: 1.15;

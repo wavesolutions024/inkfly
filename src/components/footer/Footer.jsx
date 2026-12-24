@@ -11,6 +11,8 @@ const exploreLinks = [
   { label: "Home", to: "/#home" },
   { label: "About the studio", to: "/#about-us" },
   { label: "Our services", to: "/#services" },
+  { label: "Body piercing", to: "/body-piercing" },
+  { label: "Tattoo aftercare", to: "/aftercare" },
   { label: "From the blog", to: "/#blogs" },
 ];
 
