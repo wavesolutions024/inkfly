@@ -1,8 +1,42 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import PageTop from "../../components/page-top/PageTop";
-import blogPosts from "./blogData";
 import "./Blog.scss";
+
+const API_URL = "https://blog.inkflytattoo.com/wp-json/wp/v2/posts";
+
+const decodeHtml = (value = "") => {
+  const element = document.createElement("textarea");
+  element.innerHTML = value;
+  return element.value;
+};
+
+const plainText = (value = "") =>
+  decodeHtml(value).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+
+const normalizePost = (post) => {
+  const categories = post._embedded?.["wp:term"]?.flat() || [];
+  const category = categories.find((item) => item.taxonomy === "category");
+  const featuredMedia = post._embedded?.["wp:featuredmedia"]?.[0];
+  const author = post._embedded?.author?.[0];
+
+  return {
+    id: post.id,
+    slug: post.slug,
+    title: plainText(post.title?.rendered),
+    excerpt: plainText(post.excerpt?.rendered),
+    content: post.content?.rendered || "",
+    image:
+      featuredMedia?.source_url ||
+      featuredMedia?.media_details?.sizes?.full?.source_url ||
+      "",
+    category: category?.name || "Blog",
+    author: author?.name || "Inkfly Tattoo Studio",
+    date: post.date,
+  };
+};
 
 const BlogCard = ({ post }) => (
   <article className="blog_listing_card">
@@ -11,12 +45,7 @@ const BlogCard = ({ post }) => (
       to={`/blogs/${post.slug}`}
       aria-label={`Read ${post.title}`}
     >
-      <img
-        src={post.image}
-        alt=""
-        loading="lazy"
-        style={{ objectPosition: post.imagePosition }}
-      />
+      {post.image && <img src={post.image} alt="" loading="lazy" />}
       <span>{post.category}</span>
     </Link>
     <div className="blog_listing_content">
@@ -32,45 +61,88 @@ const BlogCard = ({ post }) => (
   </article>
 );
 
-const BlogListing = () => (
-  <>
-    <Helmet>
-      <title>Tattoo Blog & Guides | Inkfly Tattoo Studio, Pune</title>
-      <meta
-        name="description"
-        content="Explore tattoo aftercare advice, custom design inspiration and helpful tattoo guides from Inkfly Tattoo Studio in Wakad, Pune."
-      />
-      <meta
-        name="keywords"
-        content="tattoo blog Pune, tattoo aftercare tips, custom tattoo design ideas, tattoo guides, tattoo inspiration"
-      />
-      <meta name="robots" content="index, follow" />
-      <meta
-        property="og:title"
-        content="Tattoo Blog & Guides | Inkfly Tattoo Studio, Pune"
-      />
-      <meta
-        property="og:description"
-        content="Read tattoo care tips, design guides and inspiration from Inkfly Tattoo Studio."
-      />
-      <meta property="og:type" content="website" />
-      <link rel="canonical" href="https://www.inkflytattoo.com/blogs" />
-    </Helmet>
-    <PageTop title="THE INKFLY JOURNAL" details="Stories behind the ink" />
-    <main className="parent blog_parent" data-aos="fade-up">
-      <div className="cont blog_cont">
-        <span className="indicator">IDEAS · GUIDES · INSPIRATION</span>
-        <h1>A little more about the art of ink.</h1>
+const BlogListing = () => {
+  const [posts, setPosts] = useState([]);
+  const [status, setStatus] = useState("loading");
 
-        <div className="blog_listing_grid">
-          {blogPosts.map((post) => (
-            <BlogCard key={post.slug} post={post} />
-          ))}
+  useEffect(() => {
+    let active = true;
+
+    axios
+      .get(API_URL, {
+        params: {
+          per_page: 100,
+          _embed: "wp:featuredmedia,author,wp:term",
+        },
+      })
+      .then(({ data }) => {
+        if (active) {
+          setPosts(data.map(normalizePost));
+          setStatus("ready");
+        }
+      })
+      .catch(() => {
+        if (active) setStatus("error");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <>
+      <Helmet>
+        <title>Tattoo Blog & Guides | Inkfly Tattoo Studio, Pune</title>
+        <meta
+          name="description"
+          content="Explore tattoo aftercare advice, custom design inspiration and helpful tattoo guides from Inkfly Tattoo Studio in Wakad, Pune."
+        />
+        <meta
+          name="keywords"
+          content="tattoo blog Pune, tattoo aftercare tips, custom tattoo design ideas, tattoo guides, tattoo inspiration"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta
+          property="og:title"
+          content="Tattoo Blog & Guides | Inkfly Tattoo Studio, Pune"
+        />
+        <meta
+          property="og:description"
+          content="Read tattoo care tips, design guides and inspiration from Inkfly Tattoo Studio."
+        />
+        <meta property="og:type" content="website" />
+        <link rel="canonical" href="https://www.inkflytattoo.com/blogs" />
+      </Helmet>
+      <PageTop title="THE INKFLY JOURNAL" details="Stories behind the ink" />
+      <main className="parent blog_parent" data-aos="fade-up">
+        <div className="cont blog_cont">
+          <span className="indicator">IDEAS · GUIDES · INSPIRATION</span>
+          <h1>A little more about the art of ink.</h1>
+
+          {status === "loading" && (
+            <p className="blog_status" role="status">Loading stories...</p>
+          )}
+          {status === "error" && (
+            <p className="blog_status" role="alert">
+              We couldn't load the stories right now. Please try again later.
+            </p>
+          )}
+          {status === "ready" && posts.length === 0 && (
+            <p className="blog_status">No stories have been published yet.</p>
+          )}
+          {status === "ready" && posts.length > 0 && (
+            <div className="blog_listing_grid">
+              {posts.map((post) => (
+                <BlogCard key={post.id} post={post} />
+              ))}
+            </div>
+          )}
         </div>
-      </div>
-    </main>
-  </>
-);
+      </main>
+    </>
+  );
+};
 
 const BlogDetail = ({ post }) => (
   <>
@@ -87,7 +159,7 @@ const BlogDetail = ({ post }) => (
       <meta property="og:type" content="article" />
       <meta
         property="og:image"
-        content={`https://www.inkflytattoo.com${post.image}`}
+        content={post.image || "https://www.inkflytattoo.com/inkfly-logo.png"}
       />
       <link
         rel="canonical"
@@ -105,29 +177,32 @@ const BlogDetail = ({ post }) => (
           <span className="indicator">{post.category}</span>
           <h1>{post.title}</h1>
           <p className="blog_article_meta">
-            Inkfly Tattoo Studio 
+            {post.author}
+            {post.date && (
+              <>
+                <span>·</span>
+                {new Intl.DateTimeFormat("en-IN", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                }).format(new Date(post.date))}
+              </>
+            )}
           </p>
           <p className="blog_article_lead">{post.excerpt}</p>
         </header>
 
-        <figure className="blog_article_hero">
-          <img
-            src={post.image}
-            alt=""
-            style={{ objectPosition: post.imagePosition }}
-          />
-        </figure>
+        {post.image && (
+          <figure className="blog_article_hero">
+            <img src={post.image} alt={post.title} />
+          </figure>
+        )}
 
-        <div className="blog_article_body">
-          {post.sections.map((section) => (
-            <section key={section.heading} data-aos="fade-up">
-              <h2>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </section>
-          ))}
-
+        <div
+          className="blog_article_body"
+          data-aos="fade-up"
+        >
+          <div dangerouslySetInnerHTML={{ __html: post.content }} />
           <aside className="blog_article_note">
             <strong>A note from Inkfly</strong>
             <p>
@@ -151,10 +226,73 @@ const BlogDetail = ({ post }) => (
 
 const Blog = () => {
   const { slug } = useParams();
-  const post = blogPosts.find((item) => item.slug === slug);
+  const [post, setPost] = useState(null);
+  const [status, setStatus] = useState(slug ? "loading" : "ready");
+
+  useEffect(() => {
+    if (!slug) {
+      setStatus("ready");
+      setPost(null);
+      return undefined;
+    }
+
+    let active = true;
+    setStatus("loading");
+    setPost(null);
+
+    axios
+      .get(API_URL, {
+        params: {
+          slug,
+          per_page: 1,
+          _embed: "wp:featuredmedia,author,wp:term",
+        },
+      })
+      .then(({ data }) => {
+        if (!active) return;
+        if (data.length) {
+          setPost(normalizePost(data[0]));
+          setStatus("ready");
+        } else {
+          setStatus("not-found");
+        }
+      })
+      .catch(() => {
+        if (active) setStatus("error");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
 
   if (!slug) return <BlogListing />;
+  if (status === "loading") {
+    return (
+      <>
+        <PageTop title="THE INKFLY JOURNAL" details="Loading story" />
+        <main className="parent blog_article_parent">
+          <p className="blog_status" role="status">Loading story...</p>
+        </main>
+      </>
+    );
+  }
   if (post) return <BlogDetail post={post} />;
+  if (status === "error") {
+    return (
+      <>
+        <Helmet>
+          <title>Story Unavailable | Inkfly Tattoo Studio</title>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
+        <PageTop title="STORY UNAVAILABLE" details="Please try again later" />
+        <main className="parent blog_not_found" data-aos="fade-up">
+          <h1>We couldn't load this story.</h1>
+          <Link to="/blogs">Browse all stories</Link>
+        </main>
+      </>
+    );
+  }
 
   return (
     <>
