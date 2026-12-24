@@ -1073,6 +1073,16 @@
     gap: 28px;
   }
 
+  .blogs_status {
+    grid-column: 1 / -1;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #817a72;
+    text-align: center;
+  }
+
   .blog_card {
     min-width: 0;
     background: #fff;

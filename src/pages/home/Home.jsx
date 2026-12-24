@@ -32,11 +32,38 @@ import "swiper/css/pagination";
 import prashant from "../../assets/artists/prashant_ba.png";
 import akshay_patil from "../../assets/artists/akshay_p.png";
 import akshay_chaudhary from "../../assets/artists/akshay_c.png";
-import blogPosts from "../blog/blogData";
 import { Helmet } from "react-helmet-async";
 import axios from "axios";
 
 const heroHeading = "Best Tattoo Studio in Wakad & Baner";
+const BLOG_API_URL = "https://blog.inkflytattoo.com/wp-json/wp/v2/posts";
+
+const plainText = (value = "") => {
+  const element = document.createElement("textarea");
+  element.innerHTML = value;
+  return element.value
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+};
+
+const normalizeBlogPost = (post) => {
+  const categories = post._embedded?.["wp:term"]?.flat() || [];
+  const category = categories.find((item) => item.taxonomy === "category");
+  const featuredMedia = post._embedded?.["wp:featuredmedia"]?.[0];
+
+  return {
+    id: post.id,
+    slug: post.slug,
+    title: plainText(post.title?.rendered),
+    excerpt: plainText(post.excerpt?.rendered),
+    category: category?.name || "Blog",
+    image:
+      featuredMedia?.source_url ||
+      featuredMedia?.media_details?.sizes?.full?.source_url ||
+      "",
+  };
+};
 
 const serviceCards = [
   {
@@ -132,6 +159,33 @@ const Home = () => {
   const testimonialTouchStartX = useRef(null);
   const [animationKey, setAnimationKey] = useState(0);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [blogPosts, setBlogPosts] = useState([]);
+  const [blogStatus, setBlogStatus] = useState("loading");
+
+  useEffect(() => {
+    let active = true;
+
+    axios
+      .get(BLOG_API_URL, {
+        params: {
+          per_page: 3,
+          _embed: "wp:featuredmedia,wp:term",
+        },
+      })
+      .then(({ data }) => {
+        if (active) {
+          setBlogPosts(data.map(normalizeBlogPost));
+          setBlogStatus("ready");
+        }
+      })
+      .catch(() => {
+        if (active) setBlogStatus("error");
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const heading = headingRef.current;
@@ -662,36 +716,45 @@ const Home = () => {
           </div>
 
           <div className="blogs_grid">
-            {blogPosts.map((post) => (
-              <article className="blog_card" key={post.slug}>
-                <Link
-                  className="blog_image"
-                  to={`/blogs/${post.slug}`}
-                  aria-label={`Read ${post.title}`}
-                >
-                  <img
-                    src={post.image}
-                    alt=""
-                    loading="lazy"
-                    style={{ objectPosition: post.imagePosition }}
-                  />
-                  <span className="blog_category">{post.category}</span>
-                </Link>
-                <div className="blog_card_content">
-                  <h3>
-                    <Link to={`/blogs/${post.slug}`}>{post.title}</Link>
-                  </h3>
-                  <p>{post.excerpt}</p>
-                  <Link className="blog_read_more" to={`/blogs/${post.slug}`}>
-                    <span aria-hidden="true" />
-                    Read the story
-                    <span className="blog_arrow" aria-hidden="true">
-                      →
-                    </span>
+            {blogStatus === "loading" && (
+              <p className="blogs_status" role="status">Loading stories...</p>
+            )}
+            {blogStatus === "error" && (
+              <p className="blogs_status" role="alert">
+                We couldn't load the stories right now.
+              </p>
+            )}
+            {blogStatus === "ready" &&
+              blogPosts.map((post) => (
+                <article className="blog_card" key={post.id}>
+                  <Link
+                    className="blog_image"
+                    to={`/blogs/${post.slug}`}
+                    aria-label={`Read ${post.title}`}
+                  >
+                    {post.image && (
+                      <img src={post.image} alt="" loading="lazy" />
+                    )}
+                    <span className="blog_category">{post.category}</span>
                   </Link>
-                </div>
-              </article>
-            ))}
+                  <div className="blog_card_content">
+                    <h3>
+                      <Link to={`/blogs/${post.slug}`}>{post.title}</Link>
+                    </h3>
+                    <p>{post.excerpt}</p>
+                    <Link className="blog_read_more" to={`/blogs/${post.slug}`}>
+                      <span aria-hidden="true" />
+                      Read the story
+                      <span className="blog_arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            {blogStatus === "ready" && blogPosts.length === 0 && (
+              <p className="blogs_status">No stories have been published yet.</p>
+            )}
           </div>
         </div>
       </div>
