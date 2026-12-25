@@ -4,7 +4,7 @@ import logo from "../assets/InkFly_Tattoo_Emblem.png";
 import "./Header.scss";
 
 const navigation = [
-  { label: "Home", to: "/" },
+  // { label: "Home", to: "/" },
   { label: "About Us", to: "/about" },
   { label: "Our Work", to: "/our-work" },
   { label: "Price Calculator", to: "/price-calculator" },

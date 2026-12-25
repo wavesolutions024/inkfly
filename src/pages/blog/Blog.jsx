@@ -16,16 +16,25 @@ const decodeHtml = (value = "") => {
 const plainText = (value = "") =>
   decodeHtml(value).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 
+const slugifyTitle = (value = "") =>
+  plainText(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 const normalizePost = (post) => {
   const categories = post._embedded?.["wp:term"]?.flat() || [];
   const category = categories.find((item) => item.taxonomy === "category");
   const featuredMedia = post._embedded?.["wp:featuredmedia"]?.[0];
   const author = post._embedded?.author?.[0];
+  const title = plainText(post.title?.rendered);
 
   return {
     id: post.id,
-    slug: post.slug,
-    title: plainText(post.title?.rendered),
+    slug: slugifyTitle(title) || post.slug,
+    title,
     excerpt: plainText(post.excerpt?.rendered),
     content: post.content?.rendered || "",
     image:
@@ -248,13 +257,29 @@ const Blog = () => {
           _embed: "wp:featuredmedia,author,wp:term",
         },
       })
-      .then(({ data }) => {
+      .then(async ({ data }) => {
         if (!active) return;
         if (data.length) {
           setPost(normalizePost(data[0]));
           setStatus("ready");
         } else {
-          setStatus("not-found");
+          const { data: posts } = await axios.get(API_URL, {
+            params: {
+              per_page: 100,
+              _embed: "wp:featuredmedia,author,wp:term",
+            },
+          });
+          const matchingPost = posts.find(
+            (item) => slugifyTitle(item.title?.rendered) === slug,
+          );
+
+          if (!active) return;
+          if (matchingPost) {
+            setPost(normalizePost(matchingPost));
+            setStatus("ready");
+          } else {
+            setStatus("not-found");
+          }
         }
       })
       .catch(() => {
