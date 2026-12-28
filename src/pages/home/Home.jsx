@@ -37,6 +37,27 @@ import axios from "axios";
 
 const heroHeading = "Best Tattoo Studio in Wakad & Baner";
 const BLOG_API_URL = "https://blog.inkflytattoo.com/wp-json/wp/v2/posts";
+const CATEGORY_API_URL =
+  "https://blog.inkflytattoo.com/wp-json/wp/v2/categories";
+
+const fetchBlogPosts = async (perPage = 3) => {
+  const { data: categories } = await axios.get(CATEGORY_API_URL, {
+    params: { slug: "blog" },
+  });
+  const blogCategory = categories.find(
+    (category) => category.slug === "blog",
+  );
+
+  const { data: posts } = await axios.get(BLOG_API_URL, {
+    params: {
+      per_page: perPage,
+      categories: blogCategory?.id,
+      _embed: "wp:featuredmedia,wp:term",
+    },
+  });
+
+  return posts;
+};
 
 const plainText = (value = "") => {
   const element = document.createElement("textarea");
@@ -58,6 +79,7 @@ const normalizeBlogPost = (post) => {
     title: plainText(post.title?.rendered),
     excerpt: plainText(post.excerpt?.rendered),
     category: category?.name || "Blog",
+    categorySlug: category?.slug || "blog",
     image:
       featuredMedia?.source_url ||
       featuredMedia?.media_details?.sizes?.full?.source_url ||
@@ -165,16 +187,14 @@ const Home = () => {
   useEffect(() => {
     let active = true;
 
-    axios
-      .get(BLOG_API_URL, {
-        params: {
-          per_page: 3,
-          _embed: "wp:featuredmedia,wp:term",
-        },
-      })
-      .then(({ data }) => {
+    fetchBlogPosts(3)
+      .then((data) => {
         if (active) {
-          setBlogPosts(data.map(normalizeBlogPost));
+          setBlogPosts(
+            data
+              .map(normalizeBlogPost)
+              .filter((post) => post.categorySlug === "blog"),
+          );
           setBlogStatus("ready");
         }
       })

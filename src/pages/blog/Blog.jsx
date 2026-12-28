@@ -6,6 +6,27 @@ import PageTop from "../../components/page-top/PageTop";
 import "./Blog.scss";
 
 const API_URL = "https://blog.inkflytattoo.com/wp-json/wp/v2/posts";
+const CATEGORY_API_URL =
+  "https://blog.inkflytattoo.com/wp-json/wp/v2/categories";
+
+const fetchBlogPosts = async (perPage = 100) => {
+  const { data: categories } = await axios.get(CATEGORY_API_URL, {
+    params: { slug: "blog" },
+  });
+  const blogCategory = categories.find(
+    (category) => category.slug === "blog",
+  );
+
+  const { data: posts } = await axios.get(API_URL, {
+    params: {
+      per_page: perPage,
+      categories: blogCategory?.id,
+      _embed: "wp:featuredmedia,author,wp:term",
+    },
+  });
+
+  return posts;
+};
 
 const decodeHtml = (value = "") => {
   const element = document.createElement("textarea");
@@ -42,6 +63,7 @@ const normalizePost = (post) => {
       featuredMedia?.media_details?.sizes?.full?.source_url ||
       "",
     category: category?.name || "Blog",
+    categorySlug: category?.slug || "blog",
     author: author?.name || "Inkfly Tattoo Studio",
     date: post.date,
   };
@@ -77,16 +99,14 @@ const BlogListing = () => {
   useEffect(() => {
     let active = true;
 
-    axios
-      .get(API_URL, {
-        params: {
-          per_page: 100,
-          _embed: "wp:featuredmedia,author,wp:term",
-        },
-      })
-      .then(({ data }) => {
+    fetchBlogPosts(100)
+      .then((data) => {
         if (active) {
-          setPosts(data.map(normalizePost));
+          setPosts(
+            data
+              .map(normalizePost)
+              .filter((post) => post.categorySlug === "blog"),
+          );
           setStatus("ready");
         }
       })
@@ -260,22 +280,27 @@ const Blog = () => {
       .then(async ({ data }) => {
         if (!active) return;
         if (data.length) {
-          setPost(normalizePost(data[0]));
+          const matchingPost = normalizePost(data[0]);
+          if (matchingPost.categorySlug !== "blog") {
+            setStatus("not-found");
+            return;
+          }
+          setPost(matchingPost);
           setStatus("ready");
         } else {
-          const { data: posts } = await axios.get(API_URL, {
-            params: {
-              per_page: 100,
-              _embed: "wp:featuredmedia,author,wp:term",
-            },
-          });
+          const posts = await fetchBlogPosts(100);
           const matchingPost = posts.find(
             (item) => slugifyTitle(item.title?.rendered) === slug,
           );
 
           if (!active) return;
           if (matchingPost) {
-            setPost(normalizePost(matchingPost));
+            const normalizedPost = normalizePost(matchingPost);
+            if (normalizedPost.categorySlug !== "blog") {
+              setStatus("not-found");
+              return;
+            }
+            setPost(normalizedPost);
             setStatus("ready");
           } else {
             setStatus("not-found");
