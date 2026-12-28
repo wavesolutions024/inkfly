@@ -156,6 +156,18 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.studio_guide_piercing_types {
+  background: var(--bg);
+
+  .studio_guide_card {
+    min-height: 180px;
+  }
+}
+
+.studio_guide_card_grid_four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .studio_guide_faq {
   background: #fff;
 }
@@ -215,6 +227,12 @@
     margin-top: 20px;
     color: #555;
     font-size: 14px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .studio_guide_card_grid_four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -282,7 +300,8 @@
   }
 
   .studio_guide_card_grid,
-  .studio_guide_card_grid_three {
+  .studio_guide_card_grid_three,
+  .studio_guide_card_grid_four {
     grid-template-columns: 1fr;
   }
 

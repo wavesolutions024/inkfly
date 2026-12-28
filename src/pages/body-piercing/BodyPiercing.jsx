@@ -5,6 +5,49 @@ import piercingImage from "../../assets/piercing.webp";
 import aftercareImage from "../../assets/aftercare.webp";
 import "./../guides/StudioGuides.scss";
 
+const piercingTypes = [
+  {
+    title: "Ear Piercing",
+    description:
+      "Explore standard and decorative ear placements, from everyday lobes to curated ear arrangements.",
+  },
+  {
+    title: "Nose Piercing",
+    description:
+      "Discuss nostril and other nose placements with guidance on jewellery and positioning.",
+  },
+  {
+    title: "Navel Piercing",
+    description:
+      "Explore navel piercing options with placement considerations and jewellery guidance.",
+  },
+  {
+    title: "Septum Piercing",
+    description:
+      "Learn about septum placement, jewellery styles and suitability for your anatomy.",
+  },
+  {
+    title: "Eyebrow & Face Piercing",
+    description:
+      "Ask about eyebrow and facial placements, positioning and aftercare requirements.",
+  },
+  {
+    title: "Dermal Piercing",
+    description:
+      "Discuss single-point dermal placement, jewellery choices and long-term care considerations.",
+  },
+  {
+    title: "Lip & Mouth Piercing",
+    description:
+      "Explore lip and oral piercing placements with guidance on jewellery and oral care.",
+  },
+  {
+    title: "Genital Piercing",
+    description:
+      "Arrange a private consultation to discuss suitability, placement and individual aftercare.",
+  },
+];
+
 const piercingSteps = [
   {
     title: "Talk through your idea",
@@ -94,6 +137,26 @@ const BodyPiercing = () => (
           alt="A close-up portrait in a professional tattoo studio"
           loading="lazy"
         />
+      </div>
+    </section>
+
+    <section
+      className="studio_guide_section studio_guide_piercing_types"
+      data-aos="fade-up"
+      data-aos-once="false"
+      data-aos-mirror="true"
+    >
+      <div className="studio_guide_content">
+        <p className="studio_guide_eyebrow">Piercing options</p>
+        <h2>Explore Our Piercing Types</h2>
+        <div className="studio_guide_card_grid studio_guide_card_grid_four">
+          {piercingTypes.map(({ title, description }) => (
+            <article className="studio_guide_card" key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
