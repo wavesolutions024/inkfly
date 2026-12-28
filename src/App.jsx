@@ -34,7 +34,7 @@ const AOSInitializer = () => {
 
     const script = document.createElement("script");
     script.async = true;
-    script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-5QGL55F6";
+    script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-T55B53LP";
 
     document.head.appendChild(script);
 
